@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="杨云翔的影像与交互作品集。原创角色动画、数字皮影、声音探索与航天交互。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Cpath d='M4 5H12L16 13L20 5H28L20 20V28H12V20Z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=f69127b3">
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,24 +21,25 @@
 </defs></svg>
 <div class="home">
 <header class="cover-header">
-<div class="identity"><span class="asterisk" aria-hidden="true">✳</span><strong>杨云翔</strong></div>
-<span class="discipline">VISUAL DESIGN &amp; CREATIVE CODING</span>
-<nav><button id="reset"><svg><use href="#again"/></svg>重播</button><button data-index class="works-toggle">作品 <sup>05</sup><svg><use href="#diagonal"/></svg></button><button class="full" aria-label="全屏演示"><svg><use href="#expand"/></svg><span>全屏演示</span></button></nav>
+<button id="tools" aria-label="动画设置" aria-expanded="false" aria-controls="controls" title="动画设置"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28M34.14 5.86L5.86 34.14"/></svg></button>
+<nav><button data-index class="works-toggle" aria-label="浏览五个作品">Works <sup>05</sup><svg><use href="#diagonal"/></svg></button></nav>
+<div id="controls" hidden>
+<button id="reset"><svg><use href="#again"/></svg>重播</button>
+<button id="pause" aria-pressed="false"><span class="pause-icon">Ⅱ</span><span>暂停</span></button>
+<button id="mode">对抗 ⇄</button><button id="frequency">频率 · 快</button>
+<button class="full" aria-label="全屏演示"><svg><use href="#expand"/></svg><span>全屏演示</span></button></div>
+<span hidden id="motion-status"></span>
 </header>
-<main id="stage" aria-label="动态姓名封面。移动鼠标与协作光标互动，按住聚集。">
-<div class="sheet"><h1 class="sr-only">Yunxiang Yang — Portfolio</h1><div id="letters" aria-hidden="true"></div></div>
-<div class="intro-caption"><p>PORTFOLIO</p><p>SELECTED WORKS<br>2025 — 2026</p><button data-index>浏览作品 <svg><use href="#diagonal"/></svg></button></div>
+<main id="stage" aria-label="拖动字母，按住空白处聚集光标">
+<div class="sheet"><h1 class="sr-only">Yunxiang Yang</h1><div id="letters" aria-hidden="true"></div></div>
 <div id="pointers" aria-hidden="true"></div>
 </main>
-<footer class="cover-footer">
-<div class="footer-meta"><div class="motions"><button id="mode" title="切换光标编辑模式">对抗 ⇄</button><button id="frequency" title="调整编辑频率">频率 · 中</button></div><span id="motion-status">正在拼合封面…</span><button id="pause"><span class="pause-icon">Ⅱ</span> <span>暂停</span></button></div>
-<section id="projects" aria-label="精选作品"></section>
-</footer>
 </div>
+
 <dialog id="viewer"><div class="panel">
-<header><div class="index-identity"><span class="asterisk">✳</span><strong>杨云翔</strong></div><nav class="index-nav"><button data-replay>↻ 重播</button><button data-home>返回封面 ↖</button></nav><button data-home class="return"><svg><use href="#cross"/></svg>返回封面</button>
+<header><div class="index-identity"><strong>Yunxiang Yang</strong></div><nav class="index-nav"><button data-replay>↻ 重播</button><button data-home>返回封面 ↖</button></nav><button data-home class="return"><svg><use href="#cross"/></svg>返回封面</button>
 <nav class="detail-nav"><button data-index>作品索引</button><button data-about>关于我</button><button class="full" aria-label="全屏演示"><svg><use href="#expand"/></svg><span>全屏演示</span></button></nav></header>
 <div id="content"></div></div></dialog>
 <div id="notice" role="status"></div>
-<script src="main.js"></script>
+<script src="main.js?v=f69127b3"></script>
 </body></html>
