@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>看不见的城市 · 循声体验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:#202529;font:16px "Noto Sans CJK SC",sans-serif}main{height:100svh;min-height:320px;position:relative;overflow:hidden;background:center/cover url(reels/mist.webp);touch-action:none;user-select:none;isolation:isolate}#reveal{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;z-index:-2}
+main:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0005,transparent 58%,#000a)}a,button{font:inherit;text-decoration:none;color:white;background:none;cursor:pointer;border:none;padding:10px 0}
+header,footer{position:absolute;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:center;font-size:clamp(13px,1.3vw,20px)}
+header{top:3vh}footer{bottom:4vh;gap:12px}section{position:absolute;left:5vw;top:30%;pointer-events:none}
+h1{font:500 clamp(31px,7vw,118px)/1.3 "Noto Serif CJK SC",serif;letter-spacing:.07em;margin:12px 0}
+small{font:italic 22px Georgia}#start{pointer-events:auto;border-bottom:1px solid;letter-spacing:.1em;margin-top:3vh;font-weight:bold}
+#signal{height:5px;width:min(24vw,240px);background:#fff3}#bar{height:100%;width:0;background:white}
+#radar{position:absolute;width:60px;height:60px;transform:translate(-50%,-50%);border:1px solid;border-radius:50%;pointer-events:none;display:none}
+#radar:after{content:'';position:absolute;inset:26px;border-radius:50%;background:white}
+#radar:before{content:'';position:absolute;inset:0;border:1px solid;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{to{transform:scale(2.4);opacity:0}}
+#mute{min-width:60px}footer{font-size:clamp(13px,1.4vw,20px)}
+</style></head>
+<body><main id="world"><div id="reveal"></div>
+<header><a href="./index.html#works" id="back">↖ 作品索引</a><span>看不见的城市　/　网页片段</span></header>
+<section><small>Invisible Cities</small><h1>循声入城</h1><button id="start">开始寻找 →</button></section>
+<div id="radar"></div><footer><span id="hint">移动鼠标或滑动屏幕，寻找藏在雾里的声音。</span><div id="signal"><div id="bar"></div></div><button id="mute">声音 · 开</button></footer>
+</main><script>
+const $=q=>document.querySelector(q),world=$('#world'),go=$('#start'),radar=$('#radar'),scene=$('#reveal'),line=$('#bar'),hint=$('#hint'),sound=$('#mute');
+const levels=[['sign','符号之城','字迹浮上墙面。'],['desire','欲望之城','光从街角升起。'],['sky','天空之城','最后一束光落在星空里。']];
+let playing=false,muted=false,x=.5,y=.5,tx,ty,level=-1,audio,gain,pan,filter,time=0;
+function enable(){
+ if(audio){audio.resume();return}
+ try{
+ audio=new AudioContext();let n=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),data=n.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ let wind=audio.createBufferSource();wind.buffer=n;wind.loop=true;
+ filter=audio.createBiquadFilter();filter.type='bandpass';filter.frequency.value=500;filter.Q.value=2;
+ gain=audio.createGain();gain.gain.value=0;pan=audio.createStereoPanner();
+ wind.connect(filter).connect(gain).connect(pan).connect(audio.destination);wind.start();audio.resume()
+ }catch{audio=null;muted=true;sound.textContent='视图模式'}
+}
+function read(){
+ if(!playing)return;clearTimeout(time);
+ let dist=Math.hypot(x-tx,y-ty),power=Math.max(0,1-dist*1.35);
+ radar.style.left=x*100+'%';radar.style.top=y*100+'%';line.style.width=power*100+'%';
+ scene.style.opacity=power**3;
+ if(audio){pan.pan.value=Math.max(-1,Math.min(1,(tx-x)*2.5));gain.gain.setTargetAtTime(muted?0:.09+power*.54,audio.currentTime,.05);filter.frequency.value=380+power*680}
+ if(dist<.115){hint.textContent='听到了。停留片刻…';time=setTimeout(win,440)}
+ else hint.textContent=power>.68?'就在附近，慢慢靠近。':'往信号变强的方向移动。'
+}
+function win(){
+ playing=false;radar.style.display='none';scene.style.transition='opacity 1s';scene.style.opacity=1;line.style.width='100%';
+ if(gain)gain.gain.setTargetAtTime(0,audio.currentTime,.33);
+ $('section').hidden=false;$('h1').textContent=levels[level][1];hint.textContent=levels[level][2];go.textContent=level===2?'再次寻声 ↻':'下一座城 →'
+}
+go.onclick=()=>{if(!muted)enable();playing=true;level=(level+1)%3;[tx,ty]=[[.74,.32],[.23,.64],[.58,.22]][level];
+ scene.style.transition='none';scene.style.backgroundImage='url(reels/'+levels[level][0]+'.webp)';$('section').hidden=true;radar.style.display='block';x=y=.5;read()};
+function move(e){if(!playing||e.target.closest('button,a'))return;x=e.clientX/world.clientWidth;y=e.clientY/world.clientHeight;read()}
+world.onpointermove=world.onpointerdown=move;
+sound.onclick=()=>{muted=!muted;if(!muted)enable();sound.textContent='声音 · '+(muted?'关':'开');read()};
+onkeydown=e=>{if(!playing||!e.key.startsWith('Arrow'))return;e.preventDefault();x=Math.min(1,Math.max(0,x+.045*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))));y=Math.min(1,Math.max(0,y+.045*((e.key==='ArrowDown')-(e.key==='ArrowUp'))));read()};
+document.onvisibilitychange=()=>{if(audio){if(document.hidden)audio.suspend();else if(!muted)audio.resume()}};
+</script></body></html>
