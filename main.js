@@ -5,7 +5,7 @@ const items=[
  {name:'一影知蜀',tag:'数字皮影',en:'Digital Shadow Play',img:'scene.jpg',url:'https://piying-stage-yklc883u8v2.qoder.website/',link:'进入皮影手作台'},
  {name:'看不见的城市',tag:'声音与空间',en:'Invisible Cities',img:'city16',link:'体验网页片段'},
  {name:'问月计划',tag:'航天科普游戏',en:'Moon Mission',img:'moon',url:'https://ask-the-moon-yklc883u8v2.qoder.website/play/index.html',link:'进入登月游戏'},
- {name:'云吞',tag:'个人互动网站',en:'Yuntun',img:'dog',url:'https://my-dog-lyfup8l7wos.qoder.zone/',link:'进入云吞网站'}
+ {name:'云小吞',tag:'个人互动网站',en:'Yuntun',img:'dog',url:'https://my-dog-lyfup8l7wos.qoder.zone/',link:'进入云小吞网站'}
 ];
 const stage=$('#stage'),dialog=$('#viewer'),content=$('#content'),reduced=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:740px),(max-aspect-ratio:4/5)');
 const title=i=>items[i].short||items[i].name;
@@ -471,23 +471,42 @@ function leaveStudio(){if(editing)changeMode(false);
  letters.forEach((v,i)=>v.el.animate([{opacity:1},{translate:'0 '+(i%2?'-':'')+'90vh',rotate:(i%2?-13:13)+'deg',opacity:0}],{duration:360,delay:i*13,fill:'forwards',easing:'cubic-bezier(.68,0,.94,.66)'}));
  setTimeout(()=>{stage.classList.remove('leaving');letters.forEach(v=>v.el.getAnimations().forEach(a=>a.cancel()));if(!dialog.open)catalog()},505)
 }
+
+function animatedIndexPointer(rows){
+ const glyphs=["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><g class=\"cursor-spin\"><path d=\"M16 3V29M3 16H29M7 7L25 25M25 7L7 25\" stroke=\"#ffd756\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><g stroke=\"#e5ad6c\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path class=\"rod-left\" d=\"M6 3L13 16 4 28\"/><path class=\"rod-right\" d=\"M26 3L19 16 28 28\"/><path d=\"M16 6V12M16 20V28\"/></g><circle cx=\"16\" cy=\"16\" r=\"3.1\" fill=\"#e5ad6c\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><g class=\"cursor-wave\"><circle cx=\"16\" cy=\"16\" r=\"13\" stroke=\"#dededc\" stroke-opacity=\".65\" fill=\"none\" stroke-width=\"1.25\"/><circle cx=\"16\" cy=\"16\" r=\"7\" stroke=\"#dededc\" stroke-width=\"1.5\" fill=\"none\"/><circle cx=\"16\" cy=\"16\" r=\"3\" fill=\"#dededc\"/></g></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"13\" stroke=\"#bce3ff\" stroke-width=\"1.3\" fill=\"none\" stroke-opacity=\".8\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#91c8ff\"/><g class=\"orbit-spin\"><circle cx=\"24.8\" cy=\"6.4\" r=\"2.7\" fill=\"#f2faff\"/></g></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"76\" height=\"40\" viewBox=\"0 0 76 40\"><g transform=\"translate(0 8)\"><g class=\"cursor-paw paw-0\"><g fill=\"#ffcd34\"><path d=\"M7.5 22.1C7.5 16.8 11.6 14 16 14s8.5 2.8 8.5 8.1c0 3.3-3.1 4.9-8.5 4.9s-8.5-1.6-8.5-4.9Z\"/><ellipse cx=\"7.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(-23 7.5 12.2)\"/><ellipse cx=\"16\" cy=\"7.9\" rx=\"3.1\" ry=\"3.8\"/><ellipse cx=\"24.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(23 24.5 12.2)\"/></g></g></g><g transform=\"translate(22 0)\"><g class=\"cursor-paw paw-1\"><g fill=\"#ffcd34\"><path d=\"M7.5 22.1C7.5 16.8 11.6 14 16 14s8.5 2.8 8.5 8.1c0 3.3-3.1 4.9-8.5 4.9s-8.5-1.6-8.5-4.9Z\"/><ellipse cx=\"7.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(-23 7.5 12.2)\"/><ellipse cx=\"16\" cy=\"7.9\" rx=\"3.1\" ry=\"3.8\"/><ellipse cx=\"24.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(23 24.5 12.2)\"/></g></g></g><g transform=\"translate(44 8)\"><g class=\"cursor-paw paw-2\"><g fill=\"#ffcd34\"><path d=\"M7.5 22.1C7.5 16.8 11.6 14 16 14s8.5 2.8 8.5 8.1c0 3.3-3.1 4.9-8.5 4.9s-8.5-1.6-8.5-4.9Z\"/><ellipse cx=\"7.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(-23 7.5 12.2)\"/><ellipse cx=\"16\" cy=\"7.9\" rx=\"3.1\" ry=\"3.8\"/><ellipse cx=\"24.5\" cy=\"12.2\" rx=\"3.1\" ry=\"3.9\" transform=\"rotate(23 24.5 12.2)\"/></g></g></g></svg>"];
+ const pointer=document.createElement('span');pointer.className='index-pointer';pointer.hidden=true;pointer.setAttribute('aria-hidden','true');dialog.append(pointer);
+ const ctrl=new AbortController(),on=(el,name,fn,opts={})=>el.addEventListener(name,fn,{...opts,signal:ctrl.signal});
+ let active=null,kind=-1;
+ function hide(){if(active)active.classList.remove('has-project-pointer');active=null;pointer.hidden=true;kind=-1}
+ function move(e,row){
+  if(e.pointerType!=='mouse'||reduced.matches||!dialog.classList.contains('index-mode')){hide();return}
+  const i=+row.dataset.preview;
+  if(active!==row){hide();active=row;row.classList.add('has-project-pointer')}
+  if(kind!==i){kind=i;pointer.innerHTML=glyphs[i];pointer.dataset.kind=i}
+  pointer.hidden=false;
+  pointer.style.transform='translate3d('+(e.clientX-(i===4?38:16))+'px,'+(e.clientY-16)+'px,0)';
+ }
+ rows.forEach(row=>{on(row,'pointerenter',e=>move(e,row));on(row,'pointermove',e=>move(e,row));on(row,'pointerleave',hide);on(row,'pointercancel',hide)});
+ on(window,'blur',hide);on(window,'scroll',hide,{capture:true,passive:true});on(window,'keydown',hide);on(reduced,'change',hide);on(document,'visibilitychange',hide);
+ const previous=cleanup;cleanup=()=>{ctrl.abort();hide();pointer.remove();previous()};
+}
+
 function indexMotion(rows){
+ animatedIndexPointer(rows);
  if(reduced.matches)return;
  rows.forEach((r,j)=>{
  const id=Number(r.dataset.preview);
  r.classList.add('line'+id);
  r.style.setProperty('--lag',j*55+'ms');
  let c=document.createElement('span');c.className='penCursor';c.innerHTML='<svg viewBox="0 0 32 34"><use href="#point"/></svg>';c.style.color=palette[j];r.appendChild(c);
- const fx=document.createElement('span');fx.className='indexFX';fx.setAttribute('aria-hidden','true');
- fx.innerHTML=['✳','╱┆╲','◉','●','<i></i><i></i><i></i>'][id];r.appendChild(fx);
- r.onpointermove=e=>r.style.setProperty('--local',e.clientX-r.getBoundingClientRect().left+'px')
+
  })
 }
 
 
 function catalog(){setHash("works");
  resetContent();dialog.classList.add('index-mode');
- const descriptions=['从原创手绘 IP 到 AI 动画，探索角色如何动起来。','拼装影偶、设置关节，用自己的手势登台演影。','循着声音穿过灰域，让迷雾中的城市逐渐显形。','检查天气、火箭和发射窗口，再决定是否点火。','以云吞为主角，把日常记录变成互动的网站。'];
+ const descriptions=['从原创手绘 IP 到 AI 动画，探索角色如何动起来。','拼装影偶、设置关节，用自己的手势登台演影。','循着声音穿过灰域，让迷雾中的城市逐渐显形。','检查天气、火箭和发射窗口，再决定是否点火。','以云小吞为主角，把日常记录变成互动的网站。'];
  const order=indexOrder;
  content.innerHTML='<section class="interactive-index"><div class="index-list">'+order.map((i,j)=>'<button class="pick project-row" data-preview="'+i+'" aria-pressed="false"><span class="project-number">'+String(j+1).padStart(2,'0')+'</span><strong>'+'<span class="wide-name">'+items[i].name+'</span><span class="short-name">'+title(i)+'</span></strong><em>'+items[i].en+'</em><span class="project-arrow">↘</span></button>').join('')+'</div><div class="index-caption"><p></p><button class="index-enter">播放短片 ↗</button></div><div class="index-hint">点击项目，播放短片</div></section>';
  let selected=0;const rows=all('.project-row'),enter=$('.index-enter');
@@ -516,7 +535,7 @@ function about(){
  content.innerHTML='<article class="journal"><div class="self"><div><small>Chengdu　/　Visual Design + Code</small><h1>杨云翔<br><em>Yunxiang Yang</em></h1></div><div><h2>四川大学 · 视觉传达设计</h2><p>2024 — 2028　辅修软件工程<br>校级综合三等奖学金</p><p>我喜欢让画里的角色动起来。用手指操纵关羽，跟着声音在雾中寻找一座城，也用 AI 探索手绘角色的动作。</p><p>Procreate　Illustrator　可灵　小云雀<br>After Effects　Godot　JavaScript</p><div class="contact"><a id="cv" download="杨云翔_交互设计实习简历_含作品集.pdf">交互设计简历 ↓</a><a href="mailto:2477280593@qq.com">2477280593@qq.com ↗</a></div></div></div><div class="backstage">Behind the scenes <span>制作笔记</span></div>'+stories.map(([num,name,role,copy,note],j)=>'<section><div class="still">'+(j===0?'<img alt="动态香蕉" src="'+asset('art/banana.webp')+'"><img alt="手绘香蕉" class="source" src="'+asset('art/ip1.webp')+'"><span></span><input aria-label="手绘与动态对比" type="range" min="0" max="100" value="50">':'<img alt="'+name+'片段" src="'+asset('art/'+slugs[indexOrder[j]]+'-strip.jpg')+'">')+'</div><div><small>'+num+'　/　'+role+'</small><h2>'+name+'</h2><p>'+copy+'</p><p>'+note+'</p><button data-go="'+indexOrder[j]+'">播放短片 ↗</button></div></section>').join('')+'<button data-index>↖　返回作品索引</button></article>';
  $('#cv').href=asset('art/interaction-cv.pdf');
  if(location.protocol==='file:'&&!window.embedded){
- const script=document.createElement('script');script.src='art/local-cv.js?v=a5c41da';document.head.append(script);
+ const script=document.createElement('script');script.src='art/local-cv.js?v=11';document.head.append(script);
  script.onload=()=>{if($('#cv'))$('#cv').href=window.localCV}
  }
  $('.still input').oninput=e=>e.target.parentElement.style.setProperty('--divide',e.target.value+'%');

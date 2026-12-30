@@ -282,15 +282,15 @@ dialog.index-mode::backdrop{background:#171614}
 .project-row:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:#ffffff45;animation:rule .48s var(--lag,0s) backwards;transform-origin:left}
 .penCursor{position:absolute;top:50%;right:0;animation:strokeCursor .47s var(--lag) both;pointer-events:none}
 .penCursor svg{width:24px;height:26px;fill:currentColor;stroke:#111}
-.indexFX{display:none;pointer-events:none;position:absolute;left:clamp(47%,var(--local,52%),61%);top:45%;font:26px/1 Arial}
-@media(min-width:1050px){.project-row:hover .indexFX{display:block}}
-.line0:hover strong{animation:gummy .7s ease}.line0 .indexFX{color:#ffd756;animation:spin 3s linear infinite}
+
+
+.line0:hover strong{animation:gummy .7s ease}
 .line1:hover strong{transform-origin:20% 0;animation:rod 2s infinite alternate}
-.line1 .indexFX{color:#e5ad6c;font-size:17px}
-.line3 .indexFX{height:36px;width:36px;border:1px solid #c1e0ff88;border-radius:50%;animation:spin 2.2s linear infinite;line-height:3px;color:#90c7ff;font-size:13px}
-.line4 .indexFX i{display:inline-block;width:11px;height:9px;border-radius:60% 60% 40% 40%;margin:0 10px;background:#ffcd34;box-shadow:-6px -6px 0 -3px #ffcd34,0 -10px 0 -3px #ffcd34,6px -6px 0 -3px #ffcd34;animation:paw 1.4s infinite}
-.line4 .indexFX i:nth-child(2){animation-delay:.2s;translate:0 -10px}.line4 .indexFX i:last-child{animation-delay:.4s}
-.line2:hover strong{animation:clarify 1.25s}.line2 .indexFX{color:#ccc;animation:paw 1.5s infinite}
+
+
+
+
+.line2:hover strong{animation:clarify 1.25s}
 @keyframes spin{to{rotate:1turn}}@keyframes clarify{from{filter:blur(12px)}}
 @keyframes rod{from{rotate:-2deg}to{rotate:3deg}}
 @keyframes paw{0%,100%{opacity:0}40%{opacity:1}}
@@ -504,3 +504,31 @@ dialog.index-mode::backdrop{background:#171614}
 #controls #restoreCover{color:#ddd;font-weight:500}
 .home:has(.editingMode)~#notice{bottom:calc(4% + 63px)}
 @media(max-width:410px){#editBar:not([hidden]){padding:0 6px;max-width:98vw}#editBar button{padding:0 4px;min-width:28px}#editBar button:last-child{padding:0 7px}}
+
+/* Project-specific native cursor, scoped to the index rows; touch and keyboard stay native. */
+@media (any-hover: hover) and (any-pointer: fine) {
+ .index-mode .project-row[data-preview="0"]:hover, .index-mode .project-row[data-preview="0"]:hover * {cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%203V29M3%2016H29M7%207L25%2025M25%207L7%2025%22%20stroke%3D%22%23ffd756%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;}
+ .index-mode .project-row[data-preview="1"]:hover, .index-mode .project-row[data-preview="1"]:hover * {cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M6%203L13%2016%204%2028M26%203L19%2016%2028%2028M16%206V12M16%2020V28%22%20stroke%3D%22%23e5ad6c%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223.1%22%20fill%3D%22%23e5ad6c%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;}
+ .index-mode .project-row[data-preview="2"]:hover, .index-mode .project-row[data-preview="2"]:hover * {cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2213%22%20stroke%3D%22%23dededc%22%20stroke-opacity%3D%22.65%22%20fill%3D%22none%22%20stroke-width%3D%221.25%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%227%22%20stroke%3D%22%23dededc%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23dededc%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;}
+ .index-mode .project-row[data-preview="3"]:hover, .index-mode .project-row[data-preview="3"]:hover * {cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2213%22%20stroke%3D%22%23bce3ff%22%20stroke-width%3D%221.3%22%20fill%3D%22none%22%20stroke-opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225.4%22%20fill%3D%22%2391c8ff%22%2F%3E%3Ccircle%20cx%3D%2224.8%22%20cy%3D%226.4%22%20r%3D%222.7%22%20fill%3D%22%23f2faff%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;}
+ .index-mode .project-row[data-preview="4"]:hover, .index-mode .project-row[data-preview="4"]:hover * {cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2276%22%20height%3D%2240%22%20viewBox%3D%220%200%2076%2040%22%3E%3Cg%20transform%3D%22translate%280%208%29%22%3E%3Cg%20class%3D%22cursor-paw%20paw-0%22%3E%3Cg%20fill%3D%22%23ffcd34%22%3E%3Cpath%20d%3D%22M7.5%2022.1C7.5%2016.8%2011.6%2014%2016%2014s8.5%202.8%208.5%208.1c0%203.3-3.1%204.9-8.5%204.9s-8.5-1.6-8.5-4.9Z%22%2F%3E%3Cellipse%20cx%3D%227.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%28-23%207.5%2012.2%29%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.9%22%20rx%3D%223.1%22%20ry%3D%223.8%22%2F%3E%3Cellipse%20cx%3D%2224.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%2823%2024.5%2012.2%29%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2822%200%29%22%3E%3Cg%20class%3D%22cursor-paw%20paw-1%22%3E%3Cg%20fill%3D%22%23ffcd34%22%3E%3Cpath%20d%3D%22M7.5%2022.1C7.5%2016.8%2011.6%2014%2016%2014s8.5%202.8%208.5%208.1c0%203.3-3.1%204.9-8.5%204.9s-8.5-1.6-8.5-4.9Z%22%2F%3E%3Cellipse%20cx%3D%227.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%28-23%207.5%2012.2%29%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.9%22%20rx%3D%223.1%22%20ry%3D%223.8%22%2F%3E%3Cellipse%20cx%3D%2224.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%2823%2024.5%2012.2%29%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2844%208%29%22%3E%3Cg%20class%3D%22cursor-paw%20paw-2%22%3E%3Cg%20fill%3D%22%23ffcd34%22%3E%3Cpath%20d%3D%22M7.5%2022.1C7.5%2016.8%2011.6%2014%2016%2014s8.5%202.8%208.5%208.1c0%203.3-3.1%204.9-8.5%204.9s-8.5-1.6-8.5-4.9Z%22%2F%3E%3Cellipse%20cx%3D%227.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%28-23%207.5%2012.2%29%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%227.9%22%20rx%3D%223.1%22%20ry%3D%223.8%22%2F%3E%3Cellipse%20cx%3D%2224.5%22%20cy%3D%2212.2%22%20rx%3D%223.1%22%20ry%3D%223.9%22%20transform%3D%22rotate%2823%2024.5%2012.2%29%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") 38 16, pointer;}
+}
+
+.index-pointer{position:fixed;inset:0 auto auto 0;z-index:10000;pointer-events:none;will-change:transform;line-height:0;width:max-content;height:max-content;contain:layout style paint}
+.index-pointer[hidden]{display:none!important}
+.index-pointer svg{display:block;overflow:visible}
+.index-mode .project-row.has-project-pointer,.index-mode .project-row.has-project-pointer *{cursor:none!important}
+.cursor-spin{transform-origin:16px 16px;animation:index-turn 3s linear infinite}
+.orbit-spin{transform-origin:16px 16px;animation:index-turn 2.2s linear infinite}
+.rod-left{transform-origin:13px 16px;animation:rod-left .95s ease-in-out infinite alternate}
+.rod-right{transform-origin:19px 16px;animation:rod-right .95s ease-in-out infinite alternate}
+.cursor-wave{transform-origin:16px 16px;animation:index-wave 1.5s ease-in-out infinite}
+.cursor-paw{animation:index-paw 1.4s ease-in-out infinite;transform-origin:16px 16px}
+.paw-1{animation-delay:.2s}
+.paw-2{animation-delay:.4s}
+@keyframes index-turn{to{transform:rotate(360deg)}}
+@keyframes rod-left{from{transform:rotate(-9deg)}to{transform:rotate(14deg)}}
+@keyframes rod-right{from{transform:rotate(9deg)}to{transform:rotate(-14deg)}}
+@keyframes index-wave{0%,100%{opacity:.42;transform:scale(.88)}50%{opacity:1;transform:scale(1)}}
+@keyframes index-paw{0%,100%{opacity:.28;transform:scale(.86)}35%,65%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.index-pointer{display:none!important}.index-mode .project-row.has-project-pointer,.index-mode .project-row.has-project-pointer *{cursor:revert!important}}
