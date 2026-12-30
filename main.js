@@ -545,7 +545,7 @@ function about(){
 
 const slugs=['cypark','shadow','city','moon','yuntun'];
 const reel=(i,ext)=>srcVideo(slugs[i]+'.'+ext);
-function srcVideo(f){return window.films?.[f]||'reels/'+f}
+function srcVideo(f){return window.films?.[f]||'reels/'+f+(f==='city.mp4'?'?v=20261230-literary':'')}
 function two(n){return String(n).padStart(2,'0')}
 function next(delta){return indexOrder[(indexOrder.indexOf(project)+delta+5)%5]}
 const asset=f=>window.embedded?.[f]||f;
