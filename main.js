@@ -506,14 +506,14 @@ function indexMotion(rows){
 
 function catalog(){setHash("works");
  resetContent();dialog.classList.add('index-mode');
- const descriptions=['从原创手绘 IP 到 AI 动画，探索角色如何动起来。','拼装影偶、设置关节，用自己的手势登台演影。','循着声音穿过灰域，让迷雾中的城市逐渐显形。','检查天气、火箭和发射窗口，再决定是否点火。','以云小吞为主角，把日常记录变成互动的网站。'];
+ const descriptions=['进入互动地图，探索原创手绘 IP、打卡站点与奖牌收集。','拼装影偶、设置关节，用自己的手势登台演影。','循着声音穿过灰域，让迷雾中的城市逐渐显形。','检查天气、火箭和发射窗口，再决定是否点火。','以云小吞为主角，把日常记录变成互动的网站。'];
  const order=indexOrder;
- content.innerHTML='<section class="interactive-index"><div class="index-list">'+order.map((i,j)=>'<button class="pick project-row" data-preview="'+i+'" aria-pressed="false"><span class="project-number">'+String(j+1).padStart(2,'0')+'</span><strong>'+'<span class="wide-name">'+items[i].name+'</span><span class="short-name">'+title(i)+'</span></strong><em>'+items[i].en+'</em><span class="project-arrow">↘</span></button>').join('')+'</div><div class="index-caption"><p></p><button class="index-enter">播放短片 ↗</button></div><div class="index-hint">点击项目，播放短片</div></section>';
+ content.innerHTML='<section class="interactive-index"><div class="index-list">'+order.map((i,j)=>'<button class="pick project-row" data-preview="'+i+'" aria-pressed="false"><span class="project-number">'+String(j+1).padStart(2,'0')+'</span><strong>'+'<span class="wide-name">'+items[i].name+'</span><span class="short-name">'+title(i)+'</span></strong><em>'+items[i].en+'</em><span class="project-arrow">↘</span></button>').join('')+'</div><div class="index-caption"><p></p><button class="index-enter">播放短片 ↗</button></div><div class="index-hint">点击项目，查看作品</div></section>';
  let selected=0;const rows=all('.project-row'),enter=$('.index-enter');
  function select(i){
   if(selected===i&&rows.some(r=>r.classList.contains('active')))return;
   selected=i;rows.forEach(r=>{let on=+r.dataset.preview===i;r.classList.toggle('active',on);r.setAttribute('aria-pressed',String(on))});
-  $('.index-caption p').textContent=descriptions[i];enter.dataset.go=i;
+  $('.index-caption p').textContent=descriptions[i];enter.dataset.go=i;enter.textContent=i===0?'进入项目网站 ↗':'播放短片 ↗';
  }
  rows.forEach(r=>{
   r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select(+r.dataset.preview)});
@@ -532,7 +532,7 @@ function about(){
  ['04','云小吞','网页交互 · 角色反馈','从狗狗的表情出发，把拖拽、松手和快门变成三种回应。访客可以和云小吞互动，也可以把瞬间留在拍立得里。','画面节选自网站的拉伸与拍照互动。'],
  ['05','看不见的城市','多媒体出版物 · 声音交互','从卡尔维诺的文字出发，让读者先听到城市，再看见它。穿过灰域找到声源，城市显形，在回声塔阅读记忆。','作品集提供网页片段，展示循声显形的过程。']
  ];
- content.innerHTML='<article class="journal"><div class="self"><div><small>Chengdu　/　Visual Design + Code</small><h1>杨云翔<br><em>Yunxiang Yang</em></h1></div><div><h2>四川大学 · 视觉传达设计</h2><p>2024 — 2028　辅修软件工程<br>校级综合三等奖学金</p><p>我喜欢让画里的角色动起来。用手指操纵关羽，跟着声音在雾中寻找一座城，也用 AI 探索手绘角色的动作。</p><p>Procreate　Illustrator　可灵　小云雀<br>After Effects　Godot　JavaScript</p><div class="contact"><a id="cv" download="杨云翔_交互设计实习简历_含作品集.pdf">交互设计简历 ↓</a><a href="mailto:2477280593@qq.com">2477280593@qq.com ↗</a></div></div></div><div class="backstage">Behind the scenes <span>制作笔记</span></div>'+stories.map(([num,name,role,copy,note],j)=>'<section><div class="still">'+(j===0?'<img alt="动态香蕉" src="'+asset('art/banana.webp')+'"><img alt="手绘香蕉" class="source" src="'+asset('art/ip1.webp')+'"><span></span><input aria-label="手绘与动态对比" type="range" min="0" max="100" value="50">':'<img alt="'+name+'片段" src="'+asset('art/'+slugs[indexOrder[j]]+'-strip.jpg')+'">')+'</div><div><small>'+num+'　/　'+role+'</small><h2>'+name+'</h2><p>'+copy+'</p><p>'+note+'</p><button data-go="'+indexOrder[j]+'">播放短片 ↗</button></div></section>').join('')+'<button data-index>↖　返回作品索引</button></article>';
+ content.innerHTML='<article class="journal"><div class="self"><div><small>Chengdu　/　Visual Design + Code</small><h1>杨云翔<br><em>Yunxiang Yang</em></h1></div><div><h2>四川大学 · 视觉传达设计</h2><p>2024 — 2028　辅修软件工程<br>校级综合三等奖学金</p><p>我喜欢让画里的角色动起来。用手指操纵关羽，跟着声音在雾中寻找一座城，也用 AI 探索手绘角色的动作。</p><p>Procreate　Illustrator　可灵　小云雀<br>After Effects　Godot　JavaScript</p><div class="contact"><a id="cv" download="杨云翔_交互设计实习简历_含作品集.pdf">交互设计简历 ↓</a><a href="mailto:2477280593@qq.com">2477280593@qq.com ↗</a></div></div></div><div class="backstage">Behind the scenes <span>制作笔记</span></div>'+stories.map(([num,name,role,copy,note],j)=>'<section><div class="still">'+(j===0?'<img alt="动态香蕉" src="'+asset('art/banana.webp')+'"><img alt="手绘香蕉" class="source" src="'+asset('art/ip1.webp')+'"><span></span><input aria-label="手绘与动态对比" type="range" min="0" max="100" value="50">':'<img alt="'+name+'片段" src="'+asset('art/'+slugs[indexOrder[j]]+'-strip.jpg')+'">')+'</div><div><small>'+num+'　/　'+role+'</small><h2>'+name+'</h2><p>'+copy+'</p><p>'+note+'</p><button data-go="'+indexOrder[j]+'">'+(indexOrder[j]===0?'进入项目网站 ↗':'播放短片 ↗')+'</button></div></section>').join('')+'<button data-index>↖　返回作品索引</button></article>';
  $('#cv').href=asset('art/interaction-cv.pdf');
  if(location.protocol==='file:'&&!window.embedded){
  const script=document.createElement('script');script.src='art/local-cv.js?v=11';document.head.append(script);
@@ -552,6 +552,12 @@ const asset=f=>window.embedded?.[f]||f;
 const stamp=t=>two(Math.floor((t||0)/60))+':'+two(Math.floor((t||0)%60));
 let lastVol=.65;
 function openProject(i){
+ // CyPARK already includes its introduction film; enter the live project directly.
+ if(i===0){
+  if(location.hash==='#cypark')setHash('works');
+  location.assign(items[0].url);
+  return;
+ }
  const from=project;
  resetContent();project=i;
  const p=items[i],pos=indexOrder.indexOf(i)+1,slug=slugs[i];
