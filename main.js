@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const src=n=>'art/'+n.split('.')[0]+'.webp';
 const items=[
  {name:'脆皮青年的宝藏地图',short:'脆皮青年',tag:'角色动画',en:'Character Animation',img:'poster0',url:'https://yunxiangyang80-dotcom.github.io/cypark/',link:'进入七站寻宝'},
- {name:'一影知蜀',tag:'数字皮影',en:'Digital Shadow Play',img:'scene.jpg',url:'https://piying-stage-yklc883u8v2.qoder.website/',link:'进入皮影手作台'},
+ {name:'一影知蜀',tag:'数字皮影',en:'Digital Shadow Play',img:'scene.jpg',url:'https://yunxiangyang80-dotcom.github.io/yiyingzhishu/',link:'进入皮影手作台'},
  {name:'看不见的城市',tag:'声音与空间',en:'Invisible Cities',img:'city16',link:'体验网页片段'},
  {name:'问月计划',tag:'航天科普游戏',en:'Moon Mission',img:'moon',url:'https://ask-the-moon-yklc883u8v2.qoder.website/play/index.html',link:'进入登月游戏'},
  {name:'云小吞',tag:'个人互动网站',en:'Yuntun',img:'dog',url:'https://my-dog-lyfup8l7wos.qoder.zone/',link:'进入云小吞网站'}
